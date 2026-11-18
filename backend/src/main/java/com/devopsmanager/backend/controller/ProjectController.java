@@ -2,11 +2,12 @@
 package com.devopsmanager.backend.controller;
 
 import com.devopsmanager.backend.entity.Project;
-import com.devopsmanager.backend.repository.ProjectRepository;
+import com.devopsmanager.backend.service.ProjectService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
-import com.devopsmanager.backend.exception.ResourceNotFoundException;
 
 import java.util.List;
 
@@ -14,48 +15,38 @@ import java.util.List;
 @RequestMapping("/api/projects")
 public class ProjectController {
 
-    private final ProjectRepository projectRepository;
+    private final ProjectService projectService;
 
-    public ProjectController(ProjectRepository projectRepository) {
-        this.projectRepository = projectRepository;
+    public ProjectController(ProjectService projectService) {
+        this.projectService = projectService;
     }
 
-  
-@PostMapping
-@ResponseStatus(HttpStatus.CREATED)
-public Project createProject(@Valid @RequestBody Project project) {
-    return projectRepository.save(project);
-}
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Project createProject(@Valid @RequestBody Project project) {
+        return projectService.createProject(project);
+    }
 
     @GetMapping
     public List<Project> getAllProjects() {
-        return projectRepository.findAll();
+        return projectService.getAllProjects();
     }
 
     @GetMapping("/{id}")
     public Project getProjectById(@PathVariable Long id) {
-        return projectRepository.findById(id)
-                .orElseThrow(() ->
-                    new ResourceNotFoundException("Project not found: " + id));
+        return projectService.getProjectById(id);
     }
- @PutMapping("/{id}")
-public Project updateProject(
-        @PathVariable Long id,
-        @RequestBody Project updatedProject) {
 
-    Project project = projectRepository.findById(id)
-            .orElseThrow(() ->
-               new ResourceNotFoundException("Project not found: " + id));
+    @PutMapping("/{id}")
+    public Project updateProject(
+            @PathVariable Long id,
+            @Valid @RequestBody Project updatedProject) {
+        return projectService.updateProject(id, updatedProject);
+    }
 
-    project.setName(updatedProject.getName());
-    project.setDescription(updatedProject.getDescription());
-    project.setStatus(updatedProject.getStatus());
-
-    return projectRepository.save(project);
-}
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteProject(@PathVariable Long id) {
-        projectRepository.deleteById(id);
+        projectService.deleteProject(id);
     }
 }
