@@ -1,8 +1,11 @@
 
 package com.devopsmanager.backend.service;
 
+import com.devopsmanager.backend.dto.ProjectRequest;
+import com.devopsmanager.backend.dto.ProjectResponse;
 import com.devopsmanager.backend.entity.Project;
 import com.devopsmanager.backend.exception.ResourceNotFoundException;
+import com.devopsmanager.backend.mapper.ProjectMapper;
 import com.devopsmanager.backend.repository.ProjectRepository;
 
 import org.springframework.stereotype.Service;
@@ -18,40 +21,44 @@ public class ProjectService {
         this.projectRepository = projectRepository;
     }
 
-    // Créer un projet
-    public Project createProject(Project project) {
-        return projectRepository.save(project);
+    public ProjectResponse createProject(ProjectRequest request) {
+        Project project = ProjectMapper.toEntity(request);
+        Project savedProject = projectRepository.save(project);
+        return ProjectMapper.toResponse(savedProject);
     }
 
-    // Récupérer tous les projets
-    public List<Project> getAllProjects() {
-        return projectRepository.findAll();
+    public List<ProjectResponse> getAllProjects() {
+        return projectRepository.findAll()
+                .stream()
+                .map(ProjectMapper::toResponse)
+                .toList();
     }
 
-    // Récupérer un projet par ID
-    public Project getProjectById(Long id) {
-        return projectRepository.findById(id)
+    public ProjectResponse getProjectById(Long id) {
+        Project project = projectRepository.findById(id)
                 .orElseThrow(() ->
-                    new ResourceNotFoundException(
-                        "Project not found: " + id
-                    ));
+                        new ResourceNotFoundException("Project not found: " + id));
+
+        return ProjectMapper.toResponse(project);
     }
 
-    // Modifier un projet
-    public Project updateProject(Long id, Project updatedProject) {
+    public ProjectResponse updateProject(Long id, ProjectRequest request) {
+        Project project = projectRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Project not found: " + id));
 
-        Project project = getProjectById(id);
+        ProjectMapper.updateEntity(project, request);
 
-        project.setName(updatedProject.getName());
-        project.setDescription(updatedProject.getDescription());
-        project.setStatus(updatedProject.getStatus());
+        Project updatedProject = projectRepository.save(project);
 
-        return projectRepository.save(project);
+        return ProjectMapper.toResponse(updatedProject);
     }
 
-    // Supprimer un projet
     public void deleteProject(Long id) {
-        Project project = getProjectById(id);
+        Project project = projectRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Project not found: " + id));
+
         projectRepository.delete(project);
     }
 }

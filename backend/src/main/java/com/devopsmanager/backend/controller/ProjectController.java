@@ -1,7 +1,8 @@
 
 package com.devopsmanager.backend.controller;
 
-import com.devopsmanager.backend.entity.Project;
+import com.devopsmanager.backend.dto.ProjectRequest;
+import com.devopsmanager.backend.dto.ProjectResponse;
 import com.devopsmanager.backend.service.ProjectService;
 
 import jakarta.validation.Valid;
@@ -23,25 +24,26 @@ public class ProjectController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Project createProject(@Valid @RequestBody Project project) {
-        return projectService.createProject(project);
+    public ProjectResponse createProject(
+            @Valid @RequestBody ProjectRequest request) {
+        return projectService.createProject(request);
     }
 
     @GetMapping
-    public List<Project> getAllProjects() {
+    public List<ProjectResponse> getAllProjects() {
         return projectService.getAllProjects();
     }
 
     @GetMapping("/{id}")
-    public Project getProjectById(@PathVariable Long id) {
+    public ProjectResponse getProjectById(@PathVariable Long id) {
         return projectService.getProjectById(id);
     }
 
     @PutMapping("/{id}")
-    public Project updateProject(
+    public ProjectResponse updateProject(
             @PathVariable Long id,
-            @Valid @RequestBody Project updatedProject) {
-        return projectService.updateProject(id, updatedProject);
+            @Valid @RequestBody ProjectRequest request) {
+        return projectService.updateProject(id, request);
     }
 
     @DeleteMapping("/{id}")

@@ -1,8 +1,8 @@
-
 package com.devopsmanager.backend.controller;
 
 import com.devopsmanager.backend.config.SecurityConfig;
-import com.devopsmanager.backend.entity.Project;
+import com.devopsmanager.backend.dto.ProjectRequest;
+import com.devopsmanager.backend.dto.ProjectResponse;
 import com.devopsmanager.backend.service.ProjectService;
 
 import org.junit.jupiter.api.Test;
@@ -12,6 +12,8 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.time.LocalDateTime;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -50,14 +52,16 @@ class ProjectControllerTest {
     @Test
     void shouldCreateProject() throws Exception {
 
-        Project project = new Project();
-        project.setId(1L);
-        project.setName("DevOps Manager");
-        project.setDescription("Projet DevOps");
-        project.setStatus("TODO");
+        ProjectResponse response = new ProjectResponse(
+                1L,
+                "DevOps Manager",
+                "Projet DevOps",
+                "TODO",
+                LocalDateTime.now()
+        );
 
-        when(projectService.createProject(any(Project.class)))
-                .thenReturn(project);
+        when(projectService.createProject(any(ProjectRequest.class)))
+                .thenReturn(response);
 
         mockMvc.perform(post("/api/projects")
                 .with(csrf())
