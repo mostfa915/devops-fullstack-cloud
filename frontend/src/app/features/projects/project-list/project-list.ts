@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { ProjectService, Project } from '../../../core/services/project';
@@ -15,6 +15,7 @@ export class ProjectList implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   projects: Project[] = [];
   loading = true;
@@ -37,10 +38,13 @@ export class ProjectList implements OnInit {
       next: (projects) => {
         this.projects = projects;
         this.loading = false;
+        this.cdr.markForCheck();
       },
-      error: () => {
+      error: (error) => {
+        console.error('Erreur chargement projets:', error);
         this.errorMessage = 'Impossible de charger les projets.';
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -24,6 +24,8 @@ export class ProjectForm implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
+
 
   projectId: number | null = null;
   isEditMode = false;
@@ -53,6 +55,7 @@ export class ProjectForm implements OnInit {
     }
 
     this.loading = true;
+    this.cdr.markForCheck();
 
     this.projectService.getById(this.projectId).subscribe({
       next: (project: Project) => {
@@ -62,10 +65,13 @@ export class ProjectForm implements OnInit {
           status: project.status as ProjectStatus
         });
         this.loading = false;
+        this.cdr.markForCheck();
       },
-      error: () => {
+      error: (error) => {
+        console.error('Erreur chargement projet:', error);
         this.errorMessage = 'Impossible de charger ce projet.';
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }

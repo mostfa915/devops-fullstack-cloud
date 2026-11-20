@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { ProjectService, Project } from '../../../core/services/project';
@@ -12,6 +12,7 @@ import { Auth } from '../../../core/services/auth';
   styleUrl: './dashboard.scss'
 })
 export class Dashboard implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly projectService = inject(ProjectService);
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);
@@ -50,10 +51,12 @@ export class Dashboard implements OnInit {
       next: (projects) => {
         this.projects = projects;
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.errorMessage = 'Impossible de charger les projets.';
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
