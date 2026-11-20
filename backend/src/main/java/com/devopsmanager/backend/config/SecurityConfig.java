@@ -7,6 +7,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -68,6 +69,19 @@ public class SecurityConfig {
                     "/v3/api-docs/**",
                     "/actuator/health"
                 ).permitAll()
+
+                .requestMatchers(HttpMethod.GET, "/api/projects/**")
+                    .hasAnyRole("USER", "ADMIN")
+
+                .requestMatchers(HttpMethod.POST, "/api/projects/**")
+                    .hasAnyRole("USER", "ADMIN")
+
+                .requestMatchers(HttpMethod.PUT, "/api/projects/**")
+                    .hasRole("ADMIN")
+
+                .requestMatchers(HttpMethod.DELETE, "/api/projects/**")
+                    .hasRole("ADMIN")
+
                 .anyRequest().authenticated()
             )
             .oauth2ResourceServer(oauth2 -> oauth2

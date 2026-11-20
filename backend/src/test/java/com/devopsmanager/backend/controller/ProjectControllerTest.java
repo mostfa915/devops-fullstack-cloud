@@ -101,6 +101,7 @@ class ProjectControllerTest {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     void shouldUpdateProject() throws Exception {
         ProjectResponse response = new ProjectResponse(
                 1L,
@@ -131,6 +132,7 @@ class ProjectControllerTest {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     void shouldDeleteProject() throws Exception {
         mockMvc.perform(delete("/api/projects/1")
                 .with(csrf()))

@@ -1,0 +1,106 @@
+<div class="page">
+  <header class="topbar">
+    <div>
+      <h1>DevOps Manager</h1>
+      <p>Gestion des projets</p>
+    </div>
+
+    <a routerLink="/projects" class="back-link">
+      ← Retour aux projets
+    </a>
+  </header>
+
+  <main class="content">
+    <section class="form-card">
+      <div class="form-heading">
+        <h2>{{ isEditMode ? 'Modifier le projet' : 'Nouveau projet' }}</h2>
+        <p>
+          {{ isEditMode
+            ? 'Modifiez les informations de votre projet.'
+            : 'Remplissez les informations pour créer un projet.' }}
+        </p>
+      </div>
+
+      <div *ngIf="loading" class="message">
+        Chargement du projet...
+      </div>
+
+      <div *ngIf="errorMessage" class="alert">
+        {{ errorMessage }}
+      </div>
+
+      <form
+        *ngIf="!loading"
+        [formGroup]="projectForm"
+        (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label for="name">Nom du projet *</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Exemple : DevOps Manager">
+
+          <small
+            class="field-error"
+            *ngIf="projectForm.controls.name.touched &&
+                   projectForm.controls.name.hasError('required')">
+            Le nom du projet est obligatoire.
+          </small>
+
+          <small
+            class="field-error"
+            *ngIf="projectForm.controls.name.hasError('maxlength')">
+            Le nom ne doit pas dépasser 100 caractères.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            rows="5"
+            placeholder="Décrivez votre projet...">
+          </textarea>
+
+          <small
+            class="field-error"
+            *ngIf="projectForm.controls.description.hasError('maxlength')">
+            La description ne doit pas dépasser 1000 caractères.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Statut *</label>
+          <select id="status" formControlName="status">
+            <option value="TODO">À faire</option>
+            <option value="IN_PROGRESS">En cours</option>
+            <option value="DONE">Terminé</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="cancel()">
+            Annuler
+          </button>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="saving">
+            {{
+              saving
+                ? 'Enregistrement...'
+                : (isEditMode ? 'Enregistrer les modifications' : 'Créer le projet')
+            }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,74 @@
+<div class="register-container">
+  <div class="register-card">
+    <h1>Créer un compte</h1>
+    <p class="subtitle">Rejoignez DevOps Manager</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Votre nom d'utilisateur"
+        />
+        <small *ngIf="registerForm.controls.username.touched && registerForm.controls.username.invalid">
+          Le nom d'utilisateur est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="exemple@email.com"
+        />
+        <small *ngIf="registerForm.controls.email.touched && registerForm.controls.email.invalid">
+          Veuillez saisir une adresse email valide.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="8 caractères minimum"
+        />
+        <small *ngIf="registerForm.controls.password.touched && registerForm.controls.password.invalid">
+          Le mot de passe doit contenir au moins 8 caractères.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmer le mot de passe</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Répétez votre mot de passe"
+        />
+        <small *ngIf="registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')">
+          Les mots de passe ne correspondent pas.
+        </small>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Création...' : 'Créer mon compte' }}
+      </button>
+    </form>
+
+    <p class="login-link">
+      Vous avez déjà un compte ?
+      <a routerLink="/login">Se connecter</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+<div class="page">
+  <header class="topbar">
+    <div>
+      <h1>DevOps Manager</h1>
+      <p>Gestion des projets</p>
+    </div>
+
+    <div class="user-actions">
+      <a routerLink="/dashboard" *ngIf="isAdmin">Dashboard</a>
+      <button class="logout-btn" (click)="logout()">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="page-heading">
+      <div>
+        <h2>Liste des projets</h2>
+        <p>Consultez et gérez vos projets.</p>
+      </div>
+
+      <a class="primary-btn" routerLink="/projects/new">
+        + Nouveau projet
+      </a>
+    </section>
+
+    <div *ngIf="loading" class="message">
+      Chargement des projets...
+    </div>
+
+    <div *ngIf="errorMessage" class="alert error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert success">
+      {{ successMessage }}
+    </div>
+
+    <section class="table-card" *ngIf="!loading && !errorMessage">
+      <div class="empty-state" *ngIf="projects.length === 0">
+        Aucun projet disponible. Créez votre premier projet !
+      </div>
+
+      <div class="table-wrapper" *ngIf="projects.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Projet</th>
+              <th>Description</th>
+              <th>Statut</th>
+              <th>Date de création</th>
+              <th *ngIf="isAdmin">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let project of projects">
+              <td class="project-name">{{ project.name }}</td>
+              <td>{{ project.description || 'Aucune description' }}</td>
+              <td>
+                <span
+                  class="status"
+                  [ngClass]="{
+                    'status-todo': project.status === 'TODO',
+                    'status-progress': project.status === 'IN_PROGRESS',
+                    'status-done': project.status === 'DONE'
+                  }">
+                  {{ statusLabel(project.status) }}
+                </span>
+              </td>
+              <td>{{ project.createdAt | date:'dd/MM/yyyy' }}</td>
+
+              <td class="actions" *ngIf="isAdmin">
+                <button
+                  class="edit-btn"
+                  (click)="editProject(project.id)">
+                  Modifier
+                </button>
+
+                <button
+                  class="delete-btn"
+                  (click)="deleteProject(project)">
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-info">
+      Total : <strong>{{ projects.length }}</strong> projet(s)
+    </div>
+  </main>
+</div>

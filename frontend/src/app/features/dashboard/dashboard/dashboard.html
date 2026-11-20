@@ -1,0 +1,74 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div>
+      <h1>DevOps Manager</h1>
+      <p>Tableau de bord administrateur</p>
+    </div>
+
+    <div class="user-section">
+      <span>{{ userEmail }}</span>
+      <button class="logout-btn" (click)="logout()">
+        Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="welcome">
+      <h2>Bienvenue dans votre espace 👋</h2>
+      <p>Voici un aperçu de vos projets.</p>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      Chargement des statistiques...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <section class="stats-grid" *ngIf="!loading && !errorMessage">
+      <article class="stat-card total">
+        <h3>Total des projets</h3>
+        <p>{{ totalProjects }}</p>
+      </article>
+
+      <article class="stat-card todo">
+        <h3>À faire</h3>
+        <p>{{ todoProjects }}</p>
+      </article>
+
+      <article class="stat-card progress">
+        <h3>En cours</h3>
+        <p>{{ inProgressProjects }}</p>
+      </article>
+
+      <article class="stat-card done">
+        <h3>Terminés</h3>
+        <p>{{ doneProjects }}</p>
+      </article>
+    </section>
+
+    <section class="actions">
+      <h2>Gestion des projets</h2>
+
+      <div class="action-card">
+        <div>
+          <h3>Liste des projets</h3>
+          <p>Consulter et gérer tous les projets.</p>
+        </div>
+
+        <a routerLink="/projects">Voir les projets →</a>
+      </div>
+
+      <div class="action-card">
+        <div>
+          <h3>Nouveau projet</h3>
+          <p>Ajouter un nouveau projet à la plateforme.</p>
+        </div>
+
+        <a routerLink="/projects/new">Créer un projet →</a>
+      </div>
+    </section>
+  </main>
+</div>
