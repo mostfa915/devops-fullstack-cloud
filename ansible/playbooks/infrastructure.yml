@@ -1,0 +1,8 @@
+---
+- name: Verify DevOps infrastructure
+  hosts: local
+  gather_facts: no
+
+  roles:
+    - docker
+    - postgresql

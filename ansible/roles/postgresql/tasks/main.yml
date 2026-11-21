@@ -1,0 +1,20 @@
+---
+- name: Get PostgreSQL pod information
+  command: kubectl get pods -n devops -l app=postgres -o json
+  register: postgres_pods
+  changed_when: false
+
+- name: Check that PostgreSQL pod exists
+  assert:
+    that:
+      - (postgres_pods.stdout | from_json)['items']
+    fail_msg: "No PostgreSQL pod found in namespace devops"
+    success_msg: "PostgreSQL pod found"
+
+- name: Check PostgreSQL pod status
+  assert:
+    that:
+      - (postgres_pods.stdout | from_json)['items']
+      - (postgres_pods.stdout | from_json)['items'][0].status.containerStatuses[0].ready
+    fail_msg: "PostgreSQL pod is not Running or not Ready"
+    success_msg: "PostgreSQL is Running and Ready"

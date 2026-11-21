@@ -1,0 +1,7 @@
+---
+- name: Manage PostgreSQL with Ansible role
+  hosts: local
+  gather_facts: no
+
+  roles:
+    - postgresql

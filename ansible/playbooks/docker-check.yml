@@ -1,0 +1,14 @@
+---
+- name: Verify Docker installation
+  hosts: local
+  gather_facts: no
+
+  tasks:
+    - name: Get Docker server version
+      command: docker info --format '{{ "{{" }}.ServerVersion{{ "}}" }}'
+      register: docker_version
+      changed_when: false
+
+    - name: Display Docker version
+      debug:
+        msg: "Docker Engine version: {{ docker_version.stdout }}"
