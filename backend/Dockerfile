@@ -17,7 +17,7 @@ RUN ./mvnw clean package -DskipTests
 
 # Stage 2 : Image légère pour exécuter l'application
 FROM eclipse-temurin:21-jre
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+RUN rm -f /usr/bin/pebble && rm -rf /var/lib/pebble && apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
